@@ -26,3 +26,7 @@ The ZIP intentionally excludes `config.js`; it is a local deployment configurati
 V6 adds a wide, gritty blue urban street-sign cover image to the homepage. The user's graffiti logo is rendered in white over the sign. The existing V5 bilingual article feed, category filters, Supabase client setup, article pages, and admin files are retained.
 
 When uploading to GitHub Pages, upload the contents of this folder to the repository root. Keep your existing `config.js` in place; this package intentionally does not include it.
+
+
+## V7 alignment update
+The STREET FLOW graffiti logo overlay on the homepage street sign has been moved upward to align with the visual center of the sign face. All article, language, and admin files are otherwise unchanged.

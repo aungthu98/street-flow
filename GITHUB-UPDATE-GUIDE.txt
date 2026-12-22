@@ -1,0 +1,20 @@
+STREET FLOW V9 — COMBINED FINAL
+
+This package combines:
+- V7: centered graffiti logo on the street sign
+- V8: increased line spacing for the homepage headline
+- V9: headline reads "WHERE HIP HOP STORIES LIVE." (no hyphen)
+
+The existing Burmese/English article pages and admin files are included.
+
+GITHUB REPLACEMENT
+1. Extract this ZIP.
+2. Open the STREET-FLOW-V9-COMBINED-FINAL folder.
+3. Upload the folder contents (not the folder itself) to the root of:
+   https://github.com/aungthu98/street-flow
+4. Replace matching website files when GitHub asks.
+5. Keep your existing config.js unchanged if it contains your Supabase settings.
+6. Commit directly to main.
+7. After GitHub Pages finishes deploying, hard-refresh with Cmd + Shift + R.
+
+Do not delete the admin folder or assets folder.
