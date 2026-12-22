@@ -38,3 +38,96 @@ body.mm{font-family:"Noto Sans Myanmar",Inter,sans-serif}body.mm .hero h1,body.m
 @media(max-width:800px){.hero-cover{min-height:500px;background-position:57% center}.hero-cover:before{background:linear-gradient(90deg,rgba(3,28,59,.78),rgba(3,37,76,.48) 58%,rgba(3,37,76,.12))}.hero-cover-inner{padding-top:45px;padding-bottom:58px}.hero-copy{width:min(68%,520px)}.hero-copy h1{font-size:clamp(58px,9vw,82px)}.hero-sign-logo{right:14%;top:24%;width:25vw;min-width:125px}}
 @media(max-width:520px){.hero-cover{min-height:540px;background-position:60% center}.hero-cover:before{background:linear-gradient(90deg,rgba(3,28,59,.82),rgba(3,37,76,.58) 62%,rgba(3,37,76,.25))}.hero-cover-inner{width:90vw;padding-top:40px;padding-bottom:58px}.hero-copy{width:88%}.hero-copy h1{font-size:clamp(54px,14vw,70px);line-height:1.02}.hero-copy .hero-desc{font-size:13px;max-width:310px}.hero-sign-logo{right:8%;top:58%;width:31vw;min-width:105px;opacity:.88}.hero-cover-note{font-size:7px;letter-spacing:1px}}
 body.mm .hero-copy h1{font-family:"Noto Sans Myanmar",sans-serif;letter-spacing:0;line-height:1.45;font-weight:800}
+
+
+/* STREET FLOW V10 — editorial story feed + long-form article layout */
+.story-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;align-items:stretch}
+.story-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d8e5f3;padding:0;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.story-card:hover{transform:translateY(-4px);border-color:#9fbddd;box-shadow:0 16px 34px rgba(13,54,96,.11)}
+.story-cover-link{display:block}
+.story-cover{height:220px;position:relative;display:grid;place-items:center;overflow:hidden;border:0;border-bottom:1px solid #d8e5f3;background:linear-gradient(135deg,#dceafa,#a9c9eb)}
+.story-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,35,72,0) 45%,rgba(3,35,72,.42));pointer-events:none}
+.story-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.story-card:hover .story-cover img{transform:scale(1.045)}
+.cover-mark{font:88px Anton,sans-serif;color:#0b3d78}
+.cover-stamp{position:absolute;z-index:1;left:15px;bottom:13px;color:#fff;font-size:8px;font-weight:900;letter-spacing:1.6px;text-shadow:0 1px 5px #001b39}
+.story-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:0 20px 22px}
+.story-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0 12px;color:#71869d;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.story-meta .cat{color:#14569a;background:#eaf2fc;padding:6px 8px}
+.story-card h3{font:27px/1.12 Anton,'Arial Narrow',sans-serif;min-height:0;margin:0 0 12px;color:#102f55;letter-spacing:.15px}
+.story-card h3 a:hover{color:#2468a8}
+.story-card p{font-size:12px;line-height:1.85;color:#526c88;margin:0}
+.story-card .read{margin:18px 0 0;color:#14569a;font-size:8px;font-weight:900;letter-spacing:1.5px;border-bottom:1px solid #14569a;padding-bottom:6px;margin-top:auto;padding-top:18px}
+.story-card-featured{grid-column:span 2;display:grid;grid-template-columns:1.08fr .92fr;min-height:330px}
+.story-card-featured .story-cover-link{min-height:100%}
+.story-card-featured .story-cover{height:100%;min-height:330px;border:0;border-right:1px solid #d8e5f3}
+.story-card-featured .story-card-copy{justify-content:center;padding:30px}
+.story-card-featured .story-card h3{font-size:clamp(30px,3.1vw,43px);line-height:1.08}
+.story-card-featured .story-card p{font-size:13px;line-height:1.9}
+.story-card-featured .story-meta{margin-top:0}
+.article-page-root{min-height:55vh}
+.article-top-band{background:#eaf2fc;border-bottom:1px solid #d5e2f1}
+.article-top-band-inner{display:flex;justify-content:space-between;gap:15px;padding-top:11px;padding-bottom:11px;color:#315b84;font-size:8px;font-weight:900;letter-spacing:1.6px}
+.article-layout{width:min(1160px,88vw);margin:0 auto;padding:55px 0 95px;display:grid;grid-template-columns:minmax(0,790px) minmax(180px,230px);gap:clamp(35px,6vw,85px);align-items:start}
+.article-main{min-width:0}
+.article-back{display:inline-block;margin-bottom:26px}
+.article-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px;color:#71869d;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.article-meta span:first-child{background:#eaf2fc;color:#14569a;padding:7px 9px}
+.article-title{font:clamp(48px,6.4vw,82px)/1.02 Anton,'Arial Narrow',sans-serif;letter-spacing:-.4px;margin:0 0 20px;color:#102f55;overflow-wrap:anywhere}
+.article-deck{max-width:740px;font-size:17px;line-height:1.85;color:#526c88;margin:0 0 27px}
+.article-figure{margin:30px 0 38px;background:#eaf2fc;border:1px solid #d5e2f1}
+.article-cover{display:block;width:100%;max-height:560px;object-fit:cover;margin:0;border:0}
+.article-figure figcaption{padding:10px 14px;color:#58718f;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.article-content{font-size:16px;line-height:2;color:#304f70;overflow-wrap:anywhere}
+.article-content p{margin:0 0 25px}
+.article-content h2,.article-content h3{font:clamp(27px,3vw,38px)/1.12 Anton,'Arial Narrow',sans-serif;color:#102f55;margin:48px 0 18px}
+.article-content h3{font-size:29px}
+.article-content a{color:#14569a;text-decoration:underline;text-underline-offset:3px}
+.article-content ul,.article-content ol{padding-left:25px;margin:0 0 25px}
+.article-content li{margin:0 0 9px}
+.article-content blockquote{margin:36px 0;padding:22px 26px;border-left:4px solid #2468a8;background:#edf4fc;color:#173e68;font-size:20px;line-height:1.7}
+.article-content img{max-width:100%;height:auto}
+.article-content hr{border:0;border-top:1px solid #d5e2f1;margin:38px 0}
+.article-endmark{display:flex;align-items:center;gap:14px;margin:55px 0 25px;padding-top:20px;border-top:1px solid #d5e2f1;color:#71869d;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.article-endmark span:first-child{display:grid;place-items:center;width:36px;height:36px;background:#0b3d78;color:#fff;font:18px Anton}
+.article-more{display:inline-block;margin-top:5px}
+.article-rail{position:sticky;top:25px}
+.rail-card{background:#0b3d78;color:#fff;padding:22px;min-height:250px;display:flex;flex-direction:column;align-items:flex-start}
+.rail-index{font-size:8px;font-weight:900;letter-spacing:1.6px;color:#c7def6}
+.rail-card img{width:100%;max-width:145px;height:auto;object-fit:contain;align-self:center;margin:28px auto 20px;background:#fff;border-radius:3px}
+.rail-card p{font:22px/1.15 Anton,sans-serif;margin:0}
+.rail-rule{width:100%;height:1px;background:#ffffff55;margin:22px 0 12px}
+.rail-card small{font-size:7px;font-weight:900;letter-spacing:1.2px;color:#c7def6;line-height:1.7}
+.article-message{padding-top:70px;padding-bottom:80px}
+.article-loading{padding-top:70px}
+body.mm .story-card h3,body.mm .article-title,body.mm .article-content h2,body.mm .article-content h3{font-family:"Noto Sans Myanmar",sans-serif;line-height:1.55;letter-spacing:0}
+body.mm .article-content,body.mm .article-deck{font-family:"Noto Sans Myanmar",sans-serif;line-height:2.15}
+body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
+@media(max-width:900px){
+ .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .story-card-featured{grid-column:span 2}
+ .article-layout{grid-template-columns:minmax(0,1fr) 180px;gap:28px}
+ .rail-card{padding:17px}
+}
+@media(max-width:700px){
+ .story-card-featured{grid-template-columns:1fr;min-height:0}
+ .story-card-featured .story-cover-link{min-height:0}
+ .story-card-featured .story-cover{height:230px;min-height:230px;border-right:0;border-bottom:1px solid #d8e5f3}
+ .story-card-featured .story-card-copy{padding:0 18px 22px}
+ .article-layout{width:90vw;display:block;padding:35px 0 65px}
+ .article-rail{display:none}
+ .article-title{font-size:clamp(44px,11vw,66px)}
+ .article-deck{font-size:15px}
+ .article-content{font-size:15px;line-height:1.95}
+ .article-top-band-inner span:last-child{display:none}
+}
+@media(max-width:520px){
+ .story-grid{grid-template-columns:1fr;gap:20px}
+ .story-card-featured{grid-column:auto}
+ .story-cover{height:220px}
+ .story-card-featured .story-cover{height:220px;min-height:220px}
+ .story-card-copy{padding:0 17px 20px}
+ .story-card h3{font-size:27px}
+ .article-title{font-size:clamp(42px,12vw,58px)}
+ .article-content blockquote{padding:17px 19px;font-size:18px}
+}

@@ -1,3 +1,5 @@
+# STREET FLOW V10 — Magazine Edition
+
 # STREET FLOW V5 — Hybrid Blue & White Editorial
 
 A hybrid visual direction: clean editorial magazine structure with restrained underground hip-hop character. Uses the original graffiti logo, royal-blue and white palette, and a custom abstract SF hero panel. The Facebook cover photo is not used in the homepage hero.
@@ -30,3 +32,7 @@ When uploading to GitHub Pages, upload the contents of this folder to the reposi
 
 ## V7 alignment update
 The STREET FLOW graffiti logo overlay on the homepage street sign has been moved upward to align with the visual center of the sign face. All article, language, and admin files are otherwise unchanged.
+
+
+## V10 design update
+Latest Stories now uses an editorial lead-story layout and magazine-style cards. Individual article pages have a refined long-form reading layout. Existing Supabase schema and admin files are retained. Keep your existing root `config.js` when uploading this package.

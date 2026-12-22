@@ -21,11 +21,15 @@ function renderStories(){
  const term=(document.getElementById("search")?.value||"").toLowerCase();
  const rows=allStories.filter(s=>(category==="All"||s.category===category)&&
    [s.title,s.title_mm,s.excerpt,s.excerpt_mm,s.category].join(" ").toLowerCase().includes(term));
- grid.innerHTML=rows.length?rows.map(s=>`<article class="story-card">
-  <a href="article.html?id=${encodeURIComponent(s.id)}"><div class="story-cover">${s.cover_url?`<img src="${escapeHTML(s.cover_url)}" alt="">`:`<span class="cover-mark">SF.</span>`}</div></a>
-  <div class="story-meta"><span class="cat">${escapeHTML((s.category||"STORY").toUpperCase())}</span><span>${escapeHTML(s.published_at||"")}</span></div>
-  <h3><a href="article.html?id=${encodeURIComponent(s.id)}">${escapeHTML(storyText(s,"title"))}</a></h3>
-  <p>${escapeHTML(storyText(s,"excerpt"))}</p><a class="read" href="article.html?id=${encodeURIComponent(s.id)}">${language==="mm"?"ဆက်လက်ဖတ်ရှုရန် ↗":"READ THE STORY ↗"}</a>
+ grid.innerHTML=rows.length?rows.map((s,i)=>`<article class="story-card ${i===0?"story-card-featured":""}">
+  <a class="story-cover-link" href="article.html?id=${encodeURIComponent(s.id)}" aria-label="${escapeHTML(storyText(s,"title"))}">
+    <div class="story-cover">${s.cover_url?`<img loading="lazy" src="${escapeHTML(s.cover_url)}" alt="">`:`<span class="cover-mark">SF.</span>`}<span class="cover-stamp">STREET FLOW / ${String(i+1).padStart(2,"0")}</span></div>
+  </a>
+  <div class="story-card-copy">
+    <div class="story-meta"><span class="cat">${escapeHTML((s.category||"STORY").toUpperCase())}</span><span>${escapeHTML(s.published_at||"")}</span>${s.read_time?`<span>${escapeHTML(s.read_time)}</span>`:""}</div>
+    <h3><a href="article.html?id=${encodeURIComponent(s.id)}">${escapeHTML(storyText(s,"title"))}</a></h3>
+    <p>${escapeHTML(storyText(s,"excerpt"))}</p><a class="read" href="article.html?id=${encodeURIComponent(s.id)}">${language==="mm"?"ဆက်လက်ဖတ်ရှုရန် ↗":"READ THE STORY ↗"}</a>
+  </div>
  </article>`).join(""):`<p class="empty">${ready?"NO STORIES FOUND.":"Connect Supabase to load your published stories. See README.md for setup."}</p>`;
 }
 async function loadStories(){

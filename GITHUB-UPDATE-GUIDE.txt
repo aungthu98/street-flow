@@ -1,20 +1,19 @@
-STREET FLOW V9 — COMBINED FINAL
+STREET FLOW V10 — GITHUB UPDATE GUIDE
 
-This package combines:
-- V7: centered graffiti logo on the street sign
-- V8: increased line spacing for the homepage headline
-- V9: headline reads "WHERE HIP HOP STORIES LIVE." (no hyphen)
+1. Download and extract STREET-FLOW-V10-MAGAZINE-EDITION.zip.
+2. Open the extracted STREET-FLOW-V10-MAGAZINE-EDITION folder.
+3. Open your GitHub repository: https://github.com/aungthu98/street-flow
+4. Choose Add file > Upload files.
+5. Select everything INSIDE the extracted folder (not the parent folder).
+6. Upload to the repository root and replace matching files.
+7. IMPORTANT: Do not delete or replace your existing config.js. It contains your Supabase connection settings and is intentionally not included in this ZIP.
+8. Commit directly to the main branch.
+9. Wait for the GitHub Pages deployment to finish, then hard-refresh the site with Cmd + Shift + R.
 
-The existing Burmese/English article pages and admin files are included.
+WHAT CHANGED
+- Latest Stories now has a larger editorial lead story followed by a consistent magazine card grid.
+- Story cards have clearer category/date/read-time labels, image treatment and read links.
+- Individual article pages have a stronger magazine layout, improved typography and reading width, a branded side panel on desktop, and cleaner mobile layout.
+- Burmese/English language switching, Supabase article loading, article IDs, categories, search and admin files are retained.
 
-GITHUB REPLACEMENT
-1. Extract this ZIP.
-2. Open the STREET-FLOW-V9-COMBINED-FINAL folder.
-3. Upload the folder contents (not the folder itself) to the root of:
-   https://github.com/aungthu98/street-flow
-4. Replace matching website files when GitHub asks.
-5. Keep your existing config.js unchanged if it contains your Supabase settings.
-6. Commit directly to main.
-7. After GitHub Pages finishes deploying, hard-refresh with Cmd + Shift + R.
-
-Do not delete the admin folder or assets folder.
+No database schema changes are required.
