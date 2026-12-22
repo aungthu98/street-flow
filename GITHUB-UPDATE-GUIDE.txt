@@ -1,19 +1,16 @@
-STREET FLOW V10 — GITHUB UPDATE GUIDE
+STREET FLOW V11 — GITHUB UPDATE GUIDE
 
-1. Download and extract STREET-FLOW-V10-MAGAZINE-EDITION.zip.
-2. Open the extracted STREET-FLOW-V10-MAGAZINE-EDITION folder.
-3. Open your GitHub repository: https://github.com/aungthu98/street-flow
+1. Extract STREET-FLOW-V11-MAGAZINE-EDITION-SUPABASE-CONNECTED.zip.
+2. Open the extracted STREET-FLOW-V11-MAGAZINE-EDITION-SUPABASE-CONNECTED folder.
+3. Open https://github.com/aungthu98/street-flow.
 4. Choose Add file > Upload files.
-5. Select everything INSIDE the extracted folder (not the parent folder).
-6. Upload to the repository root and replace matching files.
-7. IMPORTANT: Do not delete or replace your existing config.js. It contains your Supabase connection settings and is intentionally not included in this ZIP.
-8. Commit directly to the main branch.
-9. Wait for the GitHub Pages deployment to finish, then hard-refresh the site with Cmd + Shift + R.
+5. Select everything INSIDE the extracted folder, including config.js and the admin and assets folders. Upload to the repository root.
+6. Replace matching files. Do not upload the parent folder as a nested directory.
+7. Commit directly to main.
+8. Wait for GitHub Pages to finish deploying. Hard-refresh with Cmd + Shift + R.
 
-WHAT CHANGED
-- Latest Stories now has a larger editorial lead story followed by a consistent magazine card grid.
-- Story cards have clearer category/date/read-time labels, image treatment and read links.
-- Individual article pages have a stronger magazine layout, improved typography and reading width, a branded side panel on desktop, and cleaner mobile layout.
-- Burmese/English language switching, Supabase article loading, article IDs, categories, search and admin files are retained.
-
-No database schema changes are required.
+SUPABASE
+- config.js is included and configured with the project URL and publishable key you supplied.
+- Never put a Supabase secret/service_role key in config.js or any browser file.
+- Existing Supabase article records are not changed by uploading these website files.
+- For first-time database setup, replace YOUR_ADMIN_EMAIL in supabase-setup.sql with your admin sign-in email, create the admin user in Authentication, then run the SQL in Supabase SQL Editor.
