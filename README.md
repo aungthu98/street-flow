@@ -19,3 +19,10 @@ A hybrid visual direction: clean editorial magazine structure with restrained un
 6. Hard-refresh the site with Cmd+Shift+R.
 
 The ZIP intentionally excludes `config.js`; it is a local deployment configuration file and should remain the one already in your repository.
+
+
+## STREET FLOW V6 — Street-sign hero
+
+V6 adds a wide, gritty blue urban street-sign cover image to the homepage. The user's graffiti logo is rendered in white over the sign. The existing V5 bilingual article feed, category filters, Supabase client setup, article pages, and admin files are retained.
+
+When uploading to GitHub Pages, upload the contents of this folder to the repository root. Keep your existing `config.js` in place; this package intentionally does not include it.
