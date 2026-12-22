@@ -2,50 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Street Flow — Hip-hop, music, film and culture from the underground up.">
-  <meta name="theme-color" content="#111111">
-  <title>STREET FLOW — Stories from the culture</title>
+  <meta name="description" content="STREET FLOW — Independent Burmese and English stories on hip-hop, music, film and street culture.">
+  <meta name="theme-color" content="#03346f">
+  <meta property="og:title" content="STREET FLOW — Where Hip-Hop Stories Live">
+  <meta property="og:description" content="Independent perspectives on hip-hop, music, film and the culture that moves us.">
+  <meta property="og:image" content="assets/street-flow-cover.webp">
+  <title>STREET FLOW — Where Hip-Hop Stories Live</title>
+  <link rel="icon" type="image/png" href="assets/street-flow-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="topline"><span>INDEPENDENT MUSIC & CULTURE JOURNAL</span><span id="today-line">EST. 2026 · STORIES FROM THE CULTURE</span></div>
   <header class="header wrap">
-    <a class="logo" href="index.html" aria-label="Street Flow home">STREET<span>FLOW</span><i>®</i></a>
+    <a class="logo" href="index.html" aria-label="Street Flow home"><img src="assets/street-flow-logo.webp" alt="STREET FLOW graffiti logo"></a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav"><a href="#latest" data-i18n="latest">LATEST</a><a href="#categories" data-i18n="categories">CATEGORIES</a><a href="about.html" data-i18n="about">ABOUT</a><button id="language-toggle" class="lang-btn">မြန်မာ / EN</button><a class="nav-admin" href="admin/index.html">ADMIN ↗</a></nav>
   </header>
   <main>
     <section class="hero wrap">
       <div class="hero-left">
-        <p class="kicker"><span class="red-dot"></span><span data-i18n="heroKicker">NO FILTER. NO FOLLOWING. JUST CULTURE.</span></p>
-        <h1>THE STREETS<br>HAVE A <em>VOICE.</em></h1>
+        <p class="kicker"><span class="blue-dot"></span><span data-i18n="heroKicker">NO FILTER. NO FOLLOWING. JUST CULTURE.</span></p>
+        <h1>WHERE<br>HIP-HOP<br><em>STORIES LIVE.</em></h1>
         <p class="hero-desc" data-i18n="heroDesc">Independent perspectives on hip-hop, music, film and the culture that moves us.</p>
         <a class="button-link" href="#latest"><span data-i18n="explore">EXPLORE THE STORIES</span> <b>↘</b></a>
       </div>
-      <div class="hero-right">
-        <div class="hero-stamp">SF<br><small>EST.<br>2026</small></div>
+      <div class="hero-right" aria-label="Street Flow graffiti identity">
+        <img src="assets/street-flow-logo.webp" alt="STREET FLOW graffiti logo" class="hero-logo">
         <div class="hero-caption">FROM THE UNDERGROUND<br>TO EVERYWHERE.</div>
         <div class="hero-cross">✳</div>
       </div>
     </section>
     <div class="marquee"><div>HIP-HOP ✳ RAP ✳ SOUND ✳ CINEMA ✳ STREET CULTURE ✳ HIP-HOP ✳ RAP ✳ SOUND ✳ CINEMA ✳ STREET CULTURE ✳</div></div>
     <section class="latest-section wrap" id="latest">
-      <div class="section-top"><div><p class="section-kicker">01 / THE FEED</p><h2 data-i18n="latestStories">LATEST STORIES<span class="red">.</span></h2></div><p class="section-aside" data-i18n="fresh">FRESH PERSPECTIVES.<br>REAL CULTURE.</p></div>
+      <div class="section-top"><div><p class="section-kicker">01 / THE FEED</p><h2 data-i18n="latestStories">LATEST STORIES<span class="blue">.</span></h2></div><p class="section-aside" data-i18n="fresh">FRESH PERSPECTIVES.<br>REAL CULTURE.</p></div>
       <div class="tools-row" id="categories">
-        <div class="filters">
-          <button class="filter active" data-category="All">ALL</button><button class="filter" data-category="Hip-Hop">HIP-HOP</button><button class="filter" data-category="Music">MUSIC</button><button class="filter" data-category="Film">FILM</button><button class="filter" data-category="Culture">CULTURE</button><button class="filter" data-category="Opinion">OPINION</button>
-        </div>
+        <div class="filters"><button class="filter active" data-category="All">ALL</button><button class="filter" data-category="Hip-Hop">HIP-HOP</button><button class="filter" data-category="Music">MUSIC</button><button class="filter" data-category="Film">FILM</button><button class="filter" data-category="Culture">CULTURE</button><button class="filter" data-category="Opinion">OPINION</button></div>
         <input id="search" type="search" placeholder="SEARCH STORIES..." aria-label="Search stories">
       </div>
       <div id="story-grid" class="story-grid"><p class="loading">LOADING THE FEED...</p></div>
     </section>
-    <section class="manifesto">
-      <div class="wrap manifesto-inner"><p class="section-kicker">02 / THE FREQUENCY</p><h2>NOT JUST MUSIC.<br><span>IT'S A MOVEMENT.</span></h2><p data-i18n="manifesto">We document the sound, the stories and the ideas shaping culture — from the underground to the mainstream, and everything in between.</p></div>
-      <div class="manifesto-mark">SF</div>
-    </section>
+    <section class="manifesto"><div class="wrap manifesto-inner"><p class="section-kicker">02 / THE FREQUENCY</p><h2>NOT JUST MUSIC.<br><span>IT'S A MOVEMENT.</span></h2><p data-i18n="manifesto">We document the sound, the stories and the ideas shaping culture — from the underground to the mainstream, and everything in between.</p></div><div class="manifesto-mark">SF</div></section>
   </main>
-  <footer class="footer wrap"><a class="logo" href="index.html">STREET<span>FLOW</span><i>®</i></a><div class="footer-copy">INDEPENDENT THOUGHTS.<br>UNFILTERED CULTURE.</div><div class="footer-right"><a href="about.html">ABOUT</a><a href="admin/index.html">ADMIN</a><span>© <span id="year"></span> STREET FLOW</span></div></footer>
+  <footer class="footer wrap"><a class="logo" href="index.html"><img src="assets/street-flow-logo.webp" alt="STREET FLOW graffiti logo"></a><div class="footer-copy">INDEPENDENT THOUGHTS.<br>UNFILTERED CULTURE.</div><div class="footer-right"><a href="about.html">ABOUT</a><a href="admin/index.html">ADMIN</a><span>© <span id="year"></span> STREET FLOW</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
 </body></html>

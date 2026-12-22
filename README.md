@@ -1,69 +1,59 @@
-# STREET FLOW — GitHub Pages + Supabase
+# STREET FLOW — Royal Blue Underground Edition
 
-A bilingual (English/Burmese) underground hip-hop and culture magazine with a Supabase-powered admin dashboard.
+A bilingual (English/Burmese) hip-hop and culture magazine. This version uses your supplied graffiti logo and Facebook cover artwork, with a royal-blue visual system. The Supabase article database and admin dashboard are retained.
 
-## What is included
-- Responsive underground editorial design
-- English / Burmese interface toggle
-- Bilingual article headlines, summaries and full article bodies
-- Category filters and search
-- Admin login, create/edit/delete, draft/publish controls
-- Cover image uploads
-- Public readers can only see published articles
-- Supabase Row Level Security restricts editing to your designated admin email
+## What's updated
+- Royal-blue / white visual identity based on the supplied Facebook assets.
+- Your graffiti logo appears in the site header, footer, article/about pages and admin dashboard.
+- Your wide Facebook cover is used as a low-opacity homepage hero background.
+- Responsive layout for desktop and mobile.
+- English/Burmese interface and bilingual article fields remain supported.
+- Existing Supabase login, article CRUD, draft/publish workflow and cover uploads remain in place.
 
-## Important: one-time setup
-GitHub Pages is static hosting. It cannot securely store articles by itself or provide a private database. This project uses Supabase (free tier available) for login, article storage and cover images.
+## Files
+- `index.html`, `about.html`, `article.html` — public pages
+- `styles.css` — public-site theme
+- `app.js`, `article.js` — bilingual feed and article loading
+- `admin/` — publishing dashboard (admin.js and admin.css)
+- `assets/street-flow-logo.webp` — supplied square logo
+- `assets/street-flow-cover.webp` — supplied wide cover artwork
+- `assets/street-flow-icon.png` — browser icon made from the logo
+- `config.js` — Supabase project URL and anon/public key (keep your existing live values)
+- `supabase-setup.sql` — one-time database and access policies
 
-### 1. Create Supabase project
-1. Visit https://supabase.com and create a project.
-2. In **Project Settings → API**, copy the Project URL and anon/public key.
-3. Open `config.js` and replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
-4. Never put a `service_role` key in this website.
+## Safely update an existing GitHub repository
 
-### 2. Create your admin login
-1. In Supabase, open **Authentication → Users**.
-2. Add a user with your own email and a strong password.
-3. Use that exact email in `supabase-setup.sql`, replacing both occurrences of `YOUR_ADMIN_EMAIL`.
-4. Open **SQL Editor**, paste the full contents of `supabase-setup.sql`, and run it.
-5. In Authentication settings, turn off public sign-ups so other people cannot register accounts.
-6. If you already enabled email confirmation, confirm your admin account before logging in.
+1. Download and unzip this package on your computer.
+2. Open your existing repository: `https://github.com/aungthu98/street-flow`.
+3. Upload the updated files from the extracted `street-flow-royal-blue-v2` folder to the repository root. Upload the `assets` and `admin` folders too.
+4. **Important: do not overwrite your existing `config.js` if you have already entered your Supabase Project URL and anon/public key.** Keep the current `config.js` in GitHub. This design update does not require changing it.
+5. Replace the existing `index.html`, `about.html`, `article.html`, `styles.css`, `admin/index.html`, and `admin/admin.css`. The JavaScript and SQL files are included unchanged to preserve the existing article/admin behaviour; you do not need to replace them unless you intentionally want the package's copies.
+6. Commit the upload to the `main` branch. GitHub Pages will redeploy automatically.
+7. Open `https://aungthu98.github.io/street-flow/` and hard-refresh with `Command + Shift + R`.
 
-### 3. Publish on GitHub Pages
-1. Create a GitHub repository, e.g. `street-flow`.
-2. Upload all project files and folders to the repository root.
-3. Go to **Settings → Pages**.
-4. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. Wait for GitHub Pages to publish. Your live URL appears in that Pages section.
+### Easiest GitHub upload method
+- In the repository, choose **Add file → Upload files**.
+- Drag in the updated files and folders from the extracted package.
+- If GitHub asks about files with the same names, uploading the new version replaces those files in the repository when you commit.
+- To protect your database connection, leave `config.js` out of the upload if it already contains your real credentials.
 
-### 4. Use the dashboard
-1. Visit `https://YOUR-USERNAME.github.io/street-flow/admin/`.
-2. Sign in with the Supabase admin email and password.
-3. Click **+ NEW STORY**.
-4. Add English and Burmese headline, intro and body. Choose a category.
-5. Add a cover image if you like.
-6. Leave **Publish this story** unchecked to save a draft, or check it to publish.
-7. Click **SAVE STORY**. The story appears on the public homepage after publishing.
+## Supabase reminder
+The dashboard requires Supabase to be configured once. `config.js` contains a public project URL and anon/public key; never put a `service_role` key in the browser. Database security is enforced by the Row Level Security policies in `supabase-setup.sql`. The SQL file contains a placeholder admin email and must be customized before running if setup has not yet been completed.
 
-## Writing article content
-The article body fields accept basic HTML, not Markdown. Examples:
+## Admin URL
+`https://aungthu98.github.io/street-flow/admin/`
 
-```html
-<p>Your opening paragraph...</p>
-<h2>A section heading</h2>
-<p>More writing with <strong>bold text</strong> and <em>emphasis</em>.</p>
-<blockquote>A quote from an interview or source.</blockquote>
-<ul><li>First point</li><li>Second point</li></ul>
+## Editing the theme yourself
+Most visual changes are in `styles.css`. Main variables at the top:
+
+```css
+:root {
+  --bg: #03346f;
+  --bg-deep: #022650;
+  --paper: #f7f5f1;
+  --blue: #a9ceff;
+  --panel: #082e5d;
+}
 ```
 
-Only add HTML you trust. The admin is the only account allowed to write content. Do not paste untrusted scripts or iframe embeds.
-
-## Updating the site
-For visual/design changes, edit `styles.css`. To change the site name, edit the text in `index.html`, `about.html`, and admin header. GitHub Pages automatically redeploys when you commit changes.
-
-## Notes / limitations
-- Admin publishing requires the one-time Supabase setup; it is not a built-in WordPress-style server.
-- The public anon key in `config.js` is expected to be visible. Security comes from Row Level Security policies, not from hiding this key.
-- Keep your admin password private. Disable public account registration.
-- Supabase free-tier limits apply. Back up your article content periodically.
-- For social sharing, copy the public article URL and post it to Facebook. Per-article Open Graph previews can be added later with server-side rendering or a metadata service; static query-based article pages have limited unique link-preview metadata.
+Change these values to adjust the palette. Keep the asset filenames unchanged unless you also update their references in HTML/CSS.
