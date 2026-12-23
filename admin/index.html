@@ -1,2 +1,483 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#03346f"><title>STREET FLOW — Admin</title><link rel="icon" type="image/png" href="../assets/street-flow-icon.png"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css?v=5-hybrid-blue-white"><link rel="stylesheet" href="admin.css?v=5-hybrid-blue-white"></head><body class="admin-body"><header class="admin-header"><a class="logo" href="../index.html"><img src="../assets/street-flow-logo.webp" alt="STREET FLOW graffiti logo"></a><span>EDITORIAL CONTROL ROOM</span><a href="../index.html" class="back">VIEW SITE ↗</a></header><main class="admin-wrap"><div class="admin-intro"><p class="section-kicker">STREET FLOW / ADMIN</p><h1>THE CONTROL<br><span>ROOM.</span></h1><p>Write, manage and publish your stories in Burmese and English.</p></div><section id="login-panel" class="admin-panel"><h2>EDITOR LOGIN</h2><p>Sign in with the administrator account you create in Supabase.</p><form id="login-form"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="admin-button" type="submit">SIGN IN ↗</button></form><p id="login-message" class="message"></p></section>
-<section id="dashboard" hidden><div class="dashboard-top"><div><p class="section-kicker">SIGNED IN</p><h2>YOUR STORIES<span class="blue">.</span></h2></div><button id="logout" class="outline-button">LOG OUT</button></div><div class="dashboard-grid"><aside class="admin-panel"><button id="new-story" class="admin-button">+ NEW STORY</button><div id="story-list" class="story-list"></div></aside><section class="admin-panel editor"><h2 id="editor-heading">CREATE A STORY</h2><form id="story-form"><input type="hidden" id="story-id"><label>Headline — English<input id="title" required maxlength="180"></label><label>ခေါင်းစဉ် — မြန်မာ<input id="title_mm" maxlength="180"></label><div class="two-col"><label>Category<select id="category"><option>Hip-Hop</option><option>Music</option><option>Film</option><option>Culture</option><option>Opinion</option></select></label><label>Reading time<input id="read_time" placeholder="6 MIN READ"></label></div><label>Short intro — English<textarea id="excerpt" rows="2"></textarea></label><label>အကျဉ်းချုပ် — မြန်မာ<textarea id="excerpt_mm" rows="2"></textarea></label><label>Cover image<input id="cover" type="file" accept="image/*"></label><div id="cover-preview" class="cover-preview"></div><label>Article body — English <span class="hint">Basic HTML allowed: p, h2, h3, blockquote, strong, em, a, ul, li, img.</span><textarea id="body_html" rows="12" placeholder="<p>Write your article...</p>"></textarea></label><label>ဆောင်းပါးအပြည့်အစုံ — မြန်မာ <textarea id="body_html_mm" rows="12" placeholder="<p>ဒီနေရာမှာ ဆောင်းပါးရေးပါ...</p>"></textarea></label><div class="editor-actions"><label class="check-label"><input type="checkbox" id="published"> Publish this story</label><button class="admin-button" type="submit">SAVE STORY ↗</button></div><p id="save-message" class="message"></p></form></section></div></section><div id="setup-warning" class="admin-panel warning" hidden><h2>ONE-TIME SETUP REQUIRED</h2><p>Before using the dashboard, connect your Supabase project in <code>config.js</code> and run the SQL setup script included in this project. Follow README.md.</p></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../config.js"></script><script src="admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03346f">
+
+<title>STREET FLOW — Admin</title>
+
+<link rel="icon" type="image/png" href="../assets/street-flow-icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../styles.css?v=5-hybrid-blue-white">
+<link rel="stylesheet" href="admin.css?v=5-hybrid-blue-white">
+
+<style>
+/* LIVE ARTICLE PREVIEW */
+
+.live-preview-section {
+  margin: 18px 0 30px;
+  padding: 20px;
+  background: #f1f5fb;
+  border: 1px solid #d8e2ef;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d8e2ef;
+}
+
+.preview-heading h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #03346f;
+}
+
+.preview-heading span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #16845c;
+}
+
+.article-preview {
+  background: #fff;
+  padding: 24px;
+  color: #344d68;
+  font-family: "Inter", "Noto Sans Myanmar", sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  min-height: 100px;
+}
+
+.article-preview p {
+  margin: 0 0 24px;
+}
+
+.article-preview p:last-child {
+  margin-bottom: 0;
+}
+
+.article-preview h2 {
+  margin: 34px 0 16px;
+  color: #03346f;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.article-preview h3 {
+  margin: 28px 0 14px;
+  color: #03346f;
+  font-size: 19px;
+}
+
+.article-preview blockquote {
+  margin: 24px 0;
+  padding: 14px 20px;
+  border-left: 4px solid #03346f;
+  background: #f1f5fb;
+  font-style: italic;
+}
+
+.article-preview ul,
+.article-preview ol {
+  margin: 16px 0 24px;
+  padding-left: 24px;
+}
+
+.article-preview li {
+  margin-bottom: 8px;
+}
+
+.article-preview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+}
+
+.article-preview a {
+  color: #0756a5;
+  text-decoration: underline;
+}
+
+.preview-placeholder {
+  color: #8795a7;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .article-preview {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .live-preview-section {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body class="admin-body">
+
+<header class="admin-header">
+  <a class="logo" href="../index.html">
+    <img src="../assets/street-flow-logo.webp" alt="STREET FLOW graffiti logo">
+  </a>
+  <span>EDITORIAL CONTROL ROOM</span>
+  <a href="../index.html" class="back">VIEW SITE ↗</a>
+</header>
+
+<main class="admin-wrap">
+
+  <div class="admin-intro">
+    <p class="section-kicker">STREET FLOW / ADMIN</p>
+    <h1>THE CONTROL<br><span>ROOM.</span></h1>
+    <p>Write, manage and publish your stories in Burmese and English.</p>
+  </div>
+
+  <!-- LOGIN -->
+
+  <section id="login-panel" class="admin-panel">
+    <h2>EDITOR LOGIN</h2>
+    <p>Sign in with the administrator account you create in Supabase.</p>
+
+    <form id="login-form">
+      <label>
+        Email
+        <input type="email" id="email" required autocomplete="username">
+      </label>
+
+      <label>
+        Password
+        <input type="password" id="password" required autocomplete="current-password">
+      </label>
+
+      <button class="admin-button" type="submit">SIGN IN ↗</button>
+    </form>
+
+    <p id="login-message" class="message"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+
+  <section id="dashboard" hidden>
+
+    <div class="dashboard-top">
+      <div>
+        <p class="section-kicker">SIGNED IN</p>
+        <h2>YOUR STORIES<span class="blue">.</span></h2>
+      </div>
+
+      <button id="logout" class="outline-button">LOG OUT</button>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <aside class="admin-panel">
+        <button id="new-story" class="admin-button">+ NEW STORY</button>
+        <div id="story-list" class="story-list"></div>
+      </aside>
+
+      <section class="admin-panel editor">
+
+        <h2 id="editor-heading">CREATE A STORY</h2>
+
+        <form id="story-form">
+
+          <input type="hidden" id="story-id">
+
+          <label>
+            Headline — English
+            <input id="title" required maxlength="180">
+          </label>
+
+          <label>
+            ခေါင်းစဉ် — မြန်မာ
+            <input id="title_mm" maxlength="180">
+          </label>
+
+          <div class="two-col">
+
+            <label>
+              Category
+              <select id="category">
+                <option>Hip-Hop</option>
+                <option>Music</option>
+                <option>Film</option>
+                <option>Culture</option>
+                <option>Opinion</option>
+              </select>
+            </label>
+
+            <label>
+              Reading time
+              <input id="read_time" placeholder="6 MIN READ">
+            </label>
+
+          </div>
+
+          <label>
+            Short intro — English
+            <textarea id="excerpt" rows="2"></textarea>
+          </label>
+
+          <label>
+            အကျဉ်းချုပ် — မြန်မာ
+            <textarea id="excerpt_mm" rows="2"></textarea>
+          </label>
+
+          <label>
+            Cover image
+            <input id="cover" type="file" accept="image/*">
+          </label>
+
+          <div id="cover-preview" class="cover-preview"></div>
+
+          <!-- ENGLISH ARTICLE EDITOR -->
+
+          <label>
+            Article body — English
+
+            <span class="hint">
+              Basic HTML allowed: p, h2, h3, blockquote, strong, em, a, ul, li, img.
+            </span>
+
+            <textarea
+              id="body_html"
+              rows="12"
+              placeholder="<p>Write your article...</p>"
+            ></textarea>
+          </label>
+
+          <!-- ENGLISH LIVE PREVIEW -->
+
+          <div class="live-preview-section">
+
+            <div class="preview-heading">
+              <h3>LIVE PREVIEW — ENGLISH</h3>
+              <span>● UPDATING LIVE</span>
+            </div>
+
+            <div id="preview-en" class="article-preview">
+              <p class="preview-placeholder">
+                Your English article preview will appear here.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- MYANMAR ARTICLE EDITOR -->
+
+          <label>
+            ဆောင်းပါးအပြည့်အစုံ — မြန်မာ
+
+            <textarea
+              id="body_html_mm"
+              rows="12"
+              placeholder="<p>ဒီနေရာမှာ ဆောင်းပါးရေးပါ...</p>"
+            ></textarea>
+          </label>
+
+          <!-- MYANMAR LIVE PREVIEW -->
+
+          <div class="live-preview-section">
+
+            <div class="preview-heading">
+              <h3>LIVE PREVIEW — MYANMAR</h3>
+              <span>● UPDATING LIVE</span>
+            </div>
+
+            <div id="preview-mm" class="article-preview">
+              <p class="preview-placeholder">
+                မြန်မာဆောင်းပါး Preview ဒီနေရာမှာ ပေါ်လာပါမယ်။
+              </p>
+            </div>
+
+          </div>
+
+          <!-- SAVE -->
+
+          <div class="editor-actions">
+
+            <label class="check-label">
+              <input type="checkbox" id="published">
+              Publish this story
+            </label>
+
+            <button class="admin-button" type="submit">
+              SAVE STORY ↗
+            </button>
+
+          </div>
+
+          <p id="save-message" class="message"></p>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </section>
+
+  <!-- SETUP WARNING -->
+
+  <div id="setup-warning" class="admin-panel warning" hidden>
+
+    <h2>ONE-TIME SETUP REQUIRED</h2>
+
+    <p>
+      Before using the dashboard, connect your Supabase project in
+      <code>config.js</code> and run the SQL setup script included in this
+      project. Follow README.md.
+    </p>
+
+  </div>
+
+</main>
+
+<!-- EXISTING PROJECT SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+
+<!-- LIVE PREVIEW FUNCTION -->
+
+<script>
+(function () {
+
+  const allowedTags = [
+    "P", "H2", "H3", "BLOCKQUOTE",
+    "STRONG", "B", "EM", "I",
+    "A", "UL", "OL", "LI", "IMG", "BR"
+  ];
+
+  function renderPreview(raw, target) {
+
+    const input = raw.trim();
+
+    if (!input) {
+      target.innerHTML =
+        '<p class="preview-placeholder">Start writing to see your preview...</p>';
+      return;
+    }
+
+    let source;
+
+    const hasHTML =
+      /<\/?(p|h2|h3|blockquote|strong|em|a|ul|ol|li|img|br)\b/i.test(input);
+
+    if (hasHTML) {
+      source = input;
+    } else {
+      source = input
+        .split(/\r?\n\s*\r?\n/)
+        .map(paragraph => {
+          const escaped = paragraph
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+          return "<p>" + escaped.replace(/\r?\n/g, "<br>") + "</p>";
+        })
+        .join("");
+    }
+
+    const doc = new DOMParser().parseFromString(source, "text/html");
+
+    function clean(node, parent) {
+
+      node.childNodes.forEach(child => {
+
+        if (child.nodeType === 3) {
+          parent.appendChild(
+            document.createTextNode(child.textContent)
+          );
+          return;
+        }
+
+        if (child.nodeType !== 1) return;
+
+        const tag = child.tagName;
+
+        if (!allowedTags.includes(tag)) {
+          clean(child, parent);
+          return;
+        }
+
+        const element = document.createElement(tag.toLowerCase());
+
+        if (tag === "A") {
+
+          const href = child.getAttribute("href") || "";
+
+          if (/^https?:\/\//i.test(href)) {
+            element.href = href;
+            element.target = "_blank";
+            element.rel = "noopener noreferrer";
+          }
+
+        }
+
+        if (tag === "IMG") {
+
+          const src = child.getAttribute("src") || "";
+
+          if (!/^https:\/\//i.test(src)) return;
+
+          element.src = src;
+          element.alt = child.getAttribute("alt") || "";
+
+        }
+
+        clean(child, element);
+        parent.appendChild(element);
+
+      });
+
+    }
+
+    target.replaceChildren();
+    clean(doc.body, target);
+
+  }
+
+  function connectPreview(inputId, previewId) {
+
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+
+    if (!input || !preview) return;
+
+    function update() {
+      renderPreview(input.value, preview);
+    }
+
+    input.addEventListener("input", update);
+
+    update();
+
+  }
+
+  connectPreview("body_html", "preview-en");
+  connectPreview("body_html_mm", "preview-mm");
+
+})();
+</script>
+
+</body>
+</html>
