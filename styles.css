@@ -358,7 +358,7 @@ body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
   .hero-cover-inner .hero-sign-logo {
    right: 22%;
 top: 28%;
-width: clamp(175px, 46vw, 210px);
+width: 250px;
 opacity: 0.30;
 transform: rotate(-5deg);
 z-index: 1;
@@ -375,6 +375,6 @@ z-index: 1;
   .hero-cover-inner .hero-sign-logo {
     right: 20%;
     top: 29%;
-    width: clamp(160px, 48vw, 185px);
+    width: 220px;
   }
 }
