@@ -27,7 +27,7 @@ function renderBody(raw){
 
  // Convert plain text into separate paragraphs
  return body
-   .split(/\r?\n\s*\r?\n/)
+   .split(/\r?\n+/)
    .filter(p=>p.trim())
    .map(p=>`<p>${esc(p.trim()).replace(/\r?\n/g,"<br>")}</p>`)
    .join("\n");
