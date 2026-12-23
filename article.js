@@ -6,7 +6,16 @@ const root=document.getElementById("article-root");
 const id=new URLSearchParams(location.search).get("id");
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function val(s,k){return lang==="mm"?(s[k+"_mm"]||s[k]||""):(s[k]||"")}
+function val(s,k){
+ if(k==="body_html"){
+   return lang==="mm"
+     ? (s.body_html_mm || s.body_html || "")
+     : (s.body_html || s.body_html_mm || "");
+ }
+ return lang==="mm"
+   ? (s[k+"_mm"] || s[k] || "")
+   : (s[k] || "");
+}
 function setLanguageButton(){const b=document.getElementById("language-toggle");if(b)b.textContent=lang==="en"?"မြန်မာ / EN":"EN / မြန်မာ";document.body.classList.toggle("mm",lang==="mm")}
 async function run(){
  setLanguageButton();
