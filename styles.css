@@ -405,3 +405,28 @@ body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
     width: 220px !important;
   }
 }
+/* STREET FLOW — FINAL MOBILE BILLBOARD LOGO POSITION */
+
+@media screen and (max-width: 700px) {
+  .hero-cover .hero-cover-inner .hero-sign-logo {
+    position: absolute !important;
+    left: 72% !important;
+    right: auto !important;
+    top: 18% !important;
+    width: 280px !important;
+    max-width: none !important;
+    height: auto !important;
+    opacity: 0.30 !important;
+    transform: translateX(-50%) rotate(-5deg) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .hero-cover .hero-cover-inner .hero-sign-logo {
+    left: 72% !important;
+    top: 19% !important;
+    width: 245px !important;
+  }
+}
