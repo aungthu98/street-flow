@@ -1,5 +1,5 @@
 -- STREET FLOW DATABASE SETUP
--- Replace YOUR_ADMIN_EMAIL with the email you will use to sign in.
+-- Replace aung.hein3@bumail.net with the email you will use to sign in.
 -- Run this entire script in Supabase -> SQL Editor.
 create extension if not exists pgcrypto;
 
@@ -31,8 +31,8 @@ on public.articles for select using (published = true);
 drop policy if exists "Admin can manage articles" on public.articles;
 create policy "Admin can manage articles"
 on public.articles for all to authenticated
-using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL')
-with check ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL');
+using ((auth.jwt() ->> 'email') = 'aung.hein3@bumail.net')
+with check ((auth.jwt() ->> 'email') = 'aung.hein3@bumail.net');
 
 -- Public cover-image bucket. Upload/change/delete restricted to admin email.
 insert into storage.buckets (id, name, public)
@@ -48,7 +48,7 @@ create policy "Admin can upload article covers"
 on storage.objects for insert to authenticated
 with check (
   bucket_id = 'article-covers'
-  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+  and (auth.jwt() ->> 'email') = 'aung.hein3@bumail.net'
 );
 
 drop policy if exists "Admin can update article covers" on storage.objects;
@@ -56,11 +56,11 @@ create policy "Admin can update article covers"
 on storage.objects for update to authenticated
 using (
   bucket_id = 'article-covers'
-  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+  and (auth.jwt() ->> 'email') = 'aung.hein3@bumail.net'
 )
 with check (
   bucket_id = 'article-covers'
-  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+  and (auth.jwt() ->> 'email') = 'aung.hein3@bumail.net'
 );
 
 drop policy if exists "Admin can delete article covers" on storage.objects;
@@ -68,10 +68,10 @@ create policy "Admin can delete article covers"
 on storage.objects for delete to authenticated
 using (
   bucket_id = 'article-covers'
-  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+  and (auth.jwt() ->> 'email') = 'aung.hein3@bumail.net'
 );
 
 -- IMPORTANT:
 -- Create your admin user in Supabase Authentication first.
 -- Disable public sign-ups after creating the admin account.
--- Replace YOUR_ADMIN_EMAIL above before running this SQL.
+-- Replace aung.hein3@bumail.net above before running this SQL.

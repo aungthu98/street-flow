@@ -1,0 +1,19 @@
+STREET FLOW V11.1 — ARTICLE SAVE FIX
+
+This package is based on the V11 ZIP you uploaded in this conversation.
+It keeps the existing website design, article table, and article data.
+
+Changes:
+- admin/admin.js now requests the saved row after INSERT/UPDATE.
+- It reports a save error if Supabase returns an error or no row.
+- It reports the saved English and Burmese body character counts.
+- supabase-setup.sql uses the authenticated admin email aung.hein3@bumail.net.
+
+Important:
+1. Back up your current GitHub repository before replacing files.
+2. Replace the repository files with this package only if this V11 ZIP is your current site version.
+3. The SQL file is a setup reference. Do not rerun the entire setup SQL on a live database without reviewing it first.
+4. Confirm the Supabase Auth user email is exactly aung.hein3@bumail.net.
+5. If the policy already exists, update only the article admin policy as directed in ChatGPT.
+
+This package does not include your local edits made after the ZIP you uploaded. If you have a newer local project, upload that newer ZIP first.
