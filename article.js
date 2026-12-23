@@ -16,6 +16,22 @@ function val(s,k){
    ? (s[k+"_mm"] || s[k] || "")
    : (s[k] || "");
 }
+function renderBody(raw){
+ const body=String(raw??"").trim();
+ if(!body)return "";
+
+ // Preserve existing HTML formatting
+ if(/<(p|div|h[1-6]|ul|ol|blockquote|br)\b/i.test(body)){
+   return body;
+ }
+
+ // Convert plain text into separate paragraphs
+ return body
+   .split(/\r?\n\s*\r?\n/)
+   .filter(p=>p.trim())
+   .map(p=>`<p>${esc(p.trim()).replace(/\r?\n/g,"<br>")}</p>`)
+   .join("\n");
+}
 function setLanguageButton(){const b=document.getElementById("language-toggle");if(b)b.textContent=lang==="en"?"မြန်မာ / EN":"EN / မြန်မာ";document.body.classList.toggle("mm",lang==="mm")}
 async function run(){
  setLanguageButton();
@@ -33,7 +49,7 @@ async function run(){
     <h1 class="article-title">${esc(title)}</h1>
     ${excerpt?`<p class="article-deck">${esc(excerpt)}</p>`:""}
     ${s.cover_url?`<figure class="article-figure"><img class="article-cover" src="${esc(s.cover_url)}" alt=""><figcaption>STREET FLOW · ${esc((s.category||"CULTURE").toUpperCase())}</figcaption></figure>`:""}
-    <div class="article-content">${val(s,"body_html")||""}</div>
+    <div class="article-content">${renderBody(val(s,"body_html"))}</div>
     <div class="article-endmark"><span>SF</span><span>END OF STORY · KEEP THE CULTURE MOVING</span></div>
     <a class="back article-more" href="index.html#latest">← MORE STORIES</a>
    </div>
