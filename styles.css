@@ -350,3 +350,28 @@ body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
     letter-spacing: .6px;
   }
 }
+
+
+
+/* FINAL OVERRIDE: place the STREET FLOW logo on the blue street sign */
+@media (max-width: 700px) {
+  .hero-cover-inner .hero-sign-logo {
+    right: 13%;
+    top: 22%;
+    width: clamp(185px, 54vw, 230px);
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    opacity: 1;
+    transform: rotate(-5deg);
+    z-index: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-cover-inner .hero-sign-logo {
+    right: 13%;
+    top: 22%;
+    width: clamp(175px, 55vw, 205px);
+  }
+}
