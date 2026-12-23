@@ -356,17 +356,12 @@ body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
 /* FINAL OVERRIDE: faded logo on the billboard */
 @media (max-width: 700px) {
   .hero-cover-inner .hero-sign-logo {
-    right: 4%;
-    top: 17%;
-    width: clamp(145px, 40vw, 180px);
-    min-width: 0;
-    max-width: none;
-    height: auto;
-    opacity: 0.30;
-    transform: rotate(-5deg);
-    filter: none;
-    mix-blend-mode: screen;
-    z-index: 1;
+   right: 22%;
+top: 28%;
+width: clamp(175px, 46vw, 210px);
+opacity: 0.30;
+transform: rotate(-5deg);
+z-index: 1;
     pointer-events: none;
   }
 
@@ -378,8 +373,8 @@ body.mm .story-card p{font-family:"Noto Sans Myanmar",sans-serif;line-height:2}
 
 @media (max-width: 380px) {
   .hero-cover-inner .hero-sign-logo {
-    right: 4%;
-    top: 18%;
-    width: clamp(135px, 42vw, 160px);
+    right: 20%;
+    top: 29%;
+    width: clamp(160px, 48vw, 185px);
   }
 }
